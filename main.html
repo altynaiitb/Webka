@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moon - Rare Beauty Inspired</title>
+  <link rel="stylesheet" href="lab03.css">
+  <script src="script.js" defer></script>
+  <style>
+    .hero-section {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    .hero-image {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 2px;
+      margin-bottom: 30px;
+      background-color: #eaddd7;
+    }
+    .hero-text h2 {
+      font-size: 3rem;
+      margin: 0 0 20px 0;
+      font-family: var(--font-serif);
+      font-weight: 400;
+    }
+    .hero-text p {
+      font-size: 1.1rem;
+      color: var(--rb-text-light);
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+    .hero-btn {
+      padding: 15px 50px;
+      background-color: var(--rb-primary);
+      color: white;
+      border-radius: 999px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .hero-btn:hover { opacity: 0.9; }
+
+    .products-section {
+      margin: 80px 0;
+    }
+
+    .products-section h2 {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .product {
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .product img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    .product h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      font-family: var(--font-serif);
+    }
+
+    .product p {
+      color: var(--rb-text-light);
+      margin-bottom: 20px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .price {
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .buyBtn {
+      background-color: var(--rb-primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .view-all-link {
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .view-all-link a {
+      text-decoration: underline;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--rb-primary);
+    }
+
+    /* Store section styling */
+    .store-section {
+      background-color: #f8f8f8;
+      padding: 80px 20px;
+      margin: 80px 0;
+    }
+
+    .store-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .store-info h2 {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+
+    .store-desc {
+      font-size: 1.1rem;
+      color: var(--rb-text-light);
+      margin-bottom: 40px;
+    }
+
+    .store-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    .detail-item h4 {
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .store-map {
+      height: 400px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid #eee;
+    }
+
+    footer a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: var(--rb-text);
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .countdown-bar {
+      background-color: #000;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-weight: 600;
+    }
+
+    .timer-text {
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+<div id="countdown-bar" class="countdown-bar">
+  <span>Black Friday Sale Ends In: </span>
+  <span id="timer" class="timer-text">Loading...</span>
+</div>
+
+<div class="cart-overlay" id="cart-overlay"></div>
+
+<header>
+  <nav class="header-nav">
+    <a href="main.html" class="active">HOME</a>
+    <a href="products.html">SHOP</a>
+    <a href="#">ABOUT</a>
+  </nav>
+
+  <div class="header-logo">
+    <h1 onclick="window.location.href='main.html'">MOON</h1>
+  </div>
+
+  <div class="header-actions">
+    <a href="register.html">Sign in</a>
+    <div class="cart-trigger" id="cart-trigger">
+      BAG (<span id="cart-count">3</span>)
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero-section">
+    <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?q=80&w=2000&auto=format&fit=crop" alt="Moon Beauty Campaign" class="hero-image">
+
+    <div class="hero-text">
+      <h2>Made to Feel Good.</h2>
+      <p>Makeup made to feel good in, without hiding what makes you unique.</p>
+      <a href="products.html" class="hero-btn">Shop All Products</a>
+    </div>
+  </section>
+
+  <section class="products-section">
+    <h2>Moon Favorites</h2>
+    <div class="products">
+
+      <div class="product">
+        <img src="catrice.jpg" alt="CATRICE Liquid Camouflage">
+        <h3>CATRICE Liquid Camouflage</h3>
+        <p>High coverage concealer.</p>
+        <div class="card-footer">
+          <p class="price">$10.00</p>
+          <button class="buyBtn">ADD TO CART
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M7 4h-2l-1 2H3v2h1l3.6 7.59-1.35 2.45A1 1 0 006 19h12v-2H7.42c-.14 0-.25-.08-.31-.2L8.1 15h8.45c.75 0 1.41-.41 1.75-1.03L22 6.5 20.27 5 17 12H9.21L7 4z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="romand.jpeg" alt="ROM&ND Lip Gloss">
+        <h3>ROM&ND Lip Gloss</h3>
+        <p>Moisturizing glossy finish.</p>
+        <div class="card-footer">
+          <p class="price">$15.00</p>
+          <button class="buyBtn">ADD TO CART
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M7 4h-2l-1 2H3v2h1l3.6 7.59-1.35 2.45A1 1 0 006 19h12v-2H7.42c-.14 0-.25-.08-.31-.2L8.1 15h8.45c.75 0 1.41-.41 1.75-1.03L22 6.5 20.27 5 17 12H9.21L7 4z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="product">
+        <img src="ollin.webp" alt="OLLIN Perfect Hair">
+        <h3>OLLIN Perfect Hair</h3>
+        <p>Professional hair styling.</p>
+        <div class="card-footer">
+          <p class="price">$20.00</p>
+          <button class="buyBtn">ADD TO CART
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M7 4h-2l-1 2H3v2h1l3.6 7.59-1.35 2.45A1 1 0 006 19h12v-2H7.42c-.14 0-.25-.08-.31-.2L8.1 15h8.45c.75 0 1.41-.41 1.75-1.03L22 6.5 20.27 5 17 12H9.21L7 4z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="view-all-link">
+      <a href="products.html">View all products</a>
+    </div>
+  </section>
+</main>
+
+<section class="store-section">
+  <div class="store-container">
+
+    <div class="store-info">
+      <h2>Visit Our Store</h2>
+      <p class="store-desc">Come say hi and try our products IRL. We can't wait to see you.</p>
+
+      <div class="store-details">
+        <div class="detail-item">
+          <h4>Address</h4>
+          <p>Manas St 34/1<br>Almaty, Kazakhstan 050040</p>
+        </div>
+
+        <div class="detail-item">
+          <h4>Hours</h4>
+          <p>Mon - Fri: 09:00 - 18:00<br>Sat - Sun: Closed</p>
+        </div>
+
+        <div class="detail-item">
+          <h4>Contact</h4>
+          <p>info@iitu.edu.kz<br>+7 (727) 320-00-00</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="store-map">
+      <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2906.776662243759!2d76.90705607657924!3d43.23514697112497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3883692f027581ad%3A0x2426740f56437e63!2z0JzQtdC20LTRg9C90LDRgNC-0LTQvdGL0Lkg0YPQvdC40LLQtdGA0YHQuNGC0LXRgiDQuNC90YTQvtGA0LzQsNGG0LjQvtC90L3Ri9GFINGC0LXRhdC90L7Qu9C-0LPQuNC5!5e0!3m2!1sru!2skz!4v1701445000000!5m2!1sru!2skz"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Moon Store Location">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>
+    <a href="#">Instagram</a>
+    <a href="#">Tiktok</a>
+    <a href="#">Contact</a>
+  </p>
+  <p style="margin-top:20px; font-size:0.8rem; color:#999;">&copy; 2023 Moon Cosmetics.</p>
+</footer>
+
+<div id="cart-popup" class="cart-popup">
+  <h3>Your Bag</h3>
+  <ul id="cart-items"></ul>
+  <p id="cart-total">Total: $0.00</p>
+  <button id="close-cart">Continue Shopping</button>
+</div>
+
+<div id="toast-message">Item added to bag</div>
+
+</body>
+</html>

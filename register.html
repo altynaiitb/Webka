@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - Moon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="lab03.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+  <nav class="header-nav">
+    <a href="main.html">Home</a>
+    <a href="products.html">Shop</a>
+  </nav>
+  <div class="header-logo"><h1 onclick="window.location.href='main.html'">MOON</h1></div>
+  <div class="header-actions">
+
+    <a href="register.html" style="text-decoration: underline;">Register</a>
+  </div>
+</header>
+
+<main>
+
+  <div class="registration-container">
+    <form id="registration-form" class="registration-form">
+
+      <h2>Create Account</h2>
+      <p style="margin-bottom:30px; color:#777;">Join us for exclusive offers.</p>
+      
+      <input type="text" id="full-name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+
+      <button type="submit" class="submit-btn">Submit</button>
+      
+      <p style="margin-top:20px; font-size:0.9rem;">
+        <a href="#" style="text-decoration:underline;">Already have an account? Log in</a>
+      </p>
+    </form>
+  </div>
+</main>
+
+</body>
+</html>

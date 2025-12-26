@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - Moon</title>
+  <link rel="stylesheet" href="lab03.css">
+  <script src="script.js" defer></script>
+  <style>
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    main h2 {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .product {
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .product img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    .product h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      font-family: var(--font-serif);
+    }
+
+    .product p {
+      color: var(--rb-text-light);
+      margin-bottom: 20px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .price {
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .buyBtn {
+      background-color: var(--rb-primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: background-color 0.3s ease;
+    }
+
+    .buyBtn:hover {
+      background-color: #ff4a6e; /* Darker shade for hover */
+    }
+
+    #showMoreBtn {
+      display: block;
+      margin: 0 auto 60px;
+      padding: 12px 40px;
+      background-color: transparent;
+      color: var(--rb-primary);
+      border: 2px solid var(--rb-primary);
+      border-radius: 999px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #showMoreBtn:hover {
+      background-color: var(--rb-primary);
+      color: white;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid #eee;
+      margin-top: 40px;
+    }
+
+    footer a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: var(--rb-text);
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Countdown bar */
+    .countdown-bar {
+      background-color: #000;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-weight: 600;
+    }
+
+    .timer-text {
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+
+    /* Header active state */
+    .header-nav a.active {
+      text-decoration: underline;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div id="countdown-bar" class="countdown-bar">
+  <span>Black Friday Sale Ends In: </span>
+  <span id="timer" class="timer-text">Loading...</span>
+</div>
+
+<div class="cart-overlay" id="cart-overlay"></div>
+
+<header>
+  <nav class="header-nav">
+    <a href="main.html">HOME</a>
+    <a href="products.html" class="active">SHOP</a>
+    <a href="#">ABOUT</a>
+  </nav>
+
+  <div class="header-logo">
+    <h1 onclick="window.location.href='main.html'">MOON</h1>
+  </div>
+
+  <div class="header-actions">
+    <a href="register.html">Sign In</a>
+
+    <div class="cart-trigger" id="cart-trigger">
+      BAG (<span id="cart-count">0</span>)
+    </div>
+  </div>
+</header>
+
+<main>
+  <h2>Shop All</h2>
+
+  <div class="products">
+
+    <div class="product">
+      <img src="catrice.jpg" alt="CATRICE Liquid Camouflage">
+      <h3>CATRICE Liquid Camouflage</h3>
+      <p>High coverage concealer.</p>
+      <div class="card-footer">
+        <p class="price">$10.00</p>
+        <button class="buyBtn">ADD TO CART
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M7 4h-2l-1 2H3v2h1l3.6 7.59-1.35 2.45A1 1 0 006 19h12v-2H7.42c-.14 0-.25-.08-.31-.2L8.1 15h8.45c.75 0 1.41-.41 1.75-1.03L22 6.5 20.27 5 17 12H9.21L7 4z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="romand.jpeg" alt="ROM&ND Lip Gloss">
+      <h3>ROM&ND Lip Gloss</h3>
+      <p>Moisturizing glossy finish.</p>
+      <div class="card-footer">
+        <p class="price">$15.00</p>
+        <button class="buyBtn">ADD TO CART
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M7 4h-2l-1 2H3v2h1l3.6 7.59-1.35 2.45A1 1 0 006 19h12v-2H7.42c-.14 0-.25-.08-.31-.2L8.1 15h8.45c.75 0 1.41-.41 1.75-1.03L22 6.5 20.27 5 17 12H9.21L7 4z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="ollin.webp" alt="OLLIN Perfect Hair">
+      <h3>OLLIN Perfect Hair</h3>
+      <p>Professional hair styling.</p>
+      <div class="card-footer">
+        <p class="price">$20.00</p>
+        <button class="buyBtn">ADD TO CART
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M7 4h-2l-1 2H3v2h1l3.6 7.59-1.35 2.45A1 1 0 006 19h12v-2H7.42c-.14 0-.25-.08-.31-.2L8.1 15h8.45c.75 0 1.41-.41 1.75-1.03L22 6.5 20.27 5 17 12H9.21L7 4z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="product hidden">
+      <img src="real.webp" alt="Real Techniques Brushes">
+      <h3>Real Techniques Set</h3>
+      <p>Professional makeup brushes.</p>
+      <div class="card-footer">
+        <p class="price">$30.00</p>
+        <button class="buyBtn">ADD TO CART
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M7 4h-2l-1 2H3v2h1l3.6 7.59-1.35 2.45A1 1 0 006 19h12v-2H7.42c-.14 0-.25-.08-.31-.2L8.1 15h8.45c.75 0 1.41-.41 1.75-1.03L22 6.5 20.27 5 17 12H9.21L7 4z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="product hidden">
+      <img src="skyhigh.jpg" alt="Sky High Mascara">
+      <h3>Sky High Mascara</h3>
+      <p>Volumizing and lengthening.</p>
+      <div class="card-footer">
+        <p class="price">$18.00</p>
+        <button class="buyBtn">ADD TO CART
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M7 4h-2l-1 2H3v2h1l3.6 7.59-1.35 2.45A1 1 0 006 19h12v-2H7.42c-.14 0-.25-.08-.31-.2L8.1 15h8.45c.75 0 1.41-.41 1.75-1.03L22 6.5 20.27 5 17 12H9.21L7 4z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="product hidden">
+      <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1000&auto=format&fit=crop" alt="Blush">
+      <h3>Soft Touch Blush</h3>
+      <p>Natural-looking cheek color.</p>
+      <div class="card-footer">
+        <p class="price">$22.00</p>
+        <button class="buyBtn">ADD TO CART
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M7 4h-2l-1 2H3v2h1l3.6 7.59-1.35 2.45A1 1 0 006 19h12v-2H7.42c-.14 0-.25-.08-.31-.2L8.1 15h8.45c.75 0 1.41-.41 1.75-1.03L22 6.5 20.27 5 17 12H9.21L7 4z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="product hidden">
+      <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1000&auto=format&fit=crop" alt="Eyeshadow Palette">
+      <h3>Neutral Eyes Palette</h3>
+      <p>Everyday wearable shades.</p>
+      <div class="card-footer">
+        <p class="price">$35.00</p>
+        <button class="buyBtn">ADD TO CART
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M7 4h-2l-1 2H3v2h1l3.6 7.59-1.35 2.45A1 1 0 006 19h12v-2H7.42c-.14 0-.25-.08-.31-.2L8.1 15h8.45c.75 0 1.41-.41 1.75-1.03L22 6.5 20.27 5 17 12H9.21L7 4z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <button id="showMoreBtn">SHOW MORE</button>
+</main>
+
+<footer>
+  <p>
+    <a href="#">Instagram</a>
+    <a href="#">Tiktok</a>
+    <a href="#">Contact</a>
+  </p>
+  <p style="margin-top:20px; font-size:0.8rem; color:#999;">&copy; 2023 Moon Cosmetics.</p>
+</footer>
+
+<div id="cart-popup" class="cart-popup">
+  <h3>Your Bag</h3>
+  <ul id="cart-items">
+
+  </ul>
+  <p id="cart-total">Total: $0.00</p>
+  <button id="close-cart">Continue Shopping</button>
+</div>
+
+<div id="toast-message">Item added to bag</div>
+
+<script>
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const showMoreBtn = document.getElementById('showMoreBtn');
+    const hiddenProducts = document.querySelectorAll('.product.hidden');
+    let showCount = 0;
+
+    if (hiddenProducts.length === 0) {
+      showMoreBtn.style.display = 'none';
+    }
+
+    showMoreBtn.addEventListener('click', function() {
+
+      for (let i = showCount; i < Math.min(showCount + 2, hiddenProducts.length); i++) {
+        hiddenProducts[i].classList.remove('hidden');
+      }
+
+      showCount += 2;
+
+      if (showCount >= hiddenProducts.length) {
+        showMoreBtn.style.display = 'none';
+      }
+    });
+
+    document.querySelectorAll('.buyBtn').forEach(button => {
+      button.addEventListener('click', function() {
+
+        const productCard = this.closest('.product');
+        const productName = productCard.querySelector('h3').textContent;
+        const productPrice = productCard.querySelector('.price').textContent;
+
+        const toast = document.getElementById('toast-message');
+        toast.textContent = `${productName} added to bag`;
+        toast.style.display = 'block';
+
+        setTimeout(() => {
+          toast.style.display = 'none';
+        }, 2000);
+
+        const cartCount = document.getElementById('cart-count');
+        let currentCount = parseInt(cartCount.textContent) || 0;
+        cartCount.textContent = currentCount + 1;
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
